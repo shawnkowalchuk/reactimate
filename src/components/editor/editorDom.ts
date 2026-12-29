@@ -84,6 +84,15 @@ export function renderEditorDom(
     span.textContent = slice;
     children.push(span);
   }
+
+  // Give the last empty line a caret position. A placeholder <br> after
+  // the literal newline adds no textContent, so model offsets stay intact.
+  if (text.endsWith("\n")) {
+    const last = children[children.length - 1];
+    const placeholder = document.createElement("br");
+    if (last instanceof HTMLElement) last.append(placeholder);
+    else children.push(placeholder);
+  }
   host.replaceChildren(...children);
 }
 

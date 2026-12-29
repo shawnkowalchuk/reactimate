@@ -301,10 +301,6 @@ The `Test-Project/` folder at the repo root is a bare Vite + React 19 + Motion s
 ### Phase 2 — layout polish
 **Status:** mostly done via the editor/inspector overhaul. Remaining: better empty/error states, breakpoint behavior, a polish pass on spacing/typography. Probably "read-only on mobile" rather than building a real touch editor.
 
-### Known editor quirk: cursor past a trailing `\n`
-**Effort:** small, low priority.
-If the user presses Enter at the very end of the text and then types, the new text lands BEFORE the trailing `\n` (browser-level quirk — `execCommand('insertText')` and native typing both visually treat "after \n at end of node" the same as "at end of previous line"). The text and exported JSX are both fine; only the caret position is unintuitive in that one edge case. Workarounds: don't allow trailing newlines (auto-trim), or replace `\n` with `<br>` elements (bigger refactor, breaks the single-text-node selection model).
-
 ### Backlog (polish)
 - Templates / starter projects (curated `Project[]` users can clone — could ship as importable JSON via existing load flow)
 - Keyboard nudge (arrow keys when an effect block is selected: ±50ms move, with Shift = bigger step)
